@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<odoo>
+    <record id="view_employee_duty_resumption_form" model="ir.ui.view">
+        <field name="name">employee.duty.resumption.form</field>
+        <field name="model">employee.duty.resumption</field>
+        <field name="arch" type="xml">
+            <form string="Employee Duty Resumption">
+                <sheet>
+                    <group>
+                        <field name="assignment_number"/>
+                        <field name="effective_date"/>
+                    </group>
+
+                    <separator string="Entry Values"/>
+                    <field name="entry_ids">
+                        <tree editable="bottom">
+                            <field name="ssid"/>
+                            <field name="input_value_id"/>
+                            <field name="screen_entry_value"/>
+                        </tree>
+                    </field>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="view_employee_duty_resumption_tree" model="ir.ui.view">
+        <field name="name">employee.duty.resumption.tree</field>
+        <field name="model">employee.duty.resumption</field>
+        <field name="arch" type="xml">
+            <tree>
+                <field name="assignment_number"/>
+                <field name="effective_date"/>
+            </tree>
+        </field>
+    </record>
+
+    <!-- Action -->
+    <record id="action_employee_duty_resumption" model="ir.actions.act_window">
+        <field name="name">Duty Resumptions</field>
+        <field name="res_model">employee.duty.resumption</field>
+        <field name="view_mode">tree,form</field>
+    </record>
+
+    <!-- Menus -->
+    <menuitem id="menu_employee_duty_resumption_root" name="Duty Resumption"/>
+    <menuitem id="menu_employee_duty_resumption" name="Resumptions"
+              parent="menu_employee_duty_resumption_root"
+              action="action_employee_duty_resumption"/>
+</odoo>
